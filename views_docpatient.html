@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<div class="content container-fluid">
+
+    <div class="page-header">
+    <div class="row align-items-center">
+    <div class="col">
+    <h3 class="page-title">Manage Patients</h3>
+    <ul class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'admin_home' %}">Dashboard</a></li>
+    <li class="breadcrumb-item active">Manage Patients</li>
+    </ul>
+    </div>
+    
+    </div>
+    </div>
+    
+    <div class="row">
+    <div class="col-sm-12">
+    <div class="card card-table">
+    <div class="card-body">
+        {% if messages %}
+        {% for message in messages %}
+         {% if message.tags == 'error' %}
+       <div class="alert alert-warning alert-dismissible fade show" role="alert">
+      {{message}}
+     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+     <span aria-hidden="true">&times;</span>
+         </button>
+          </div>
+       {% endif %}
+        {% endfor %}
+       {% endif %}
+           {% if messages %}
+        {% for message in messages %}
+         {% if message.tags == 'success' %}
+       <div class="alert alert-warning alert-dismissible fade show" role="alert">
+      {{message}}
+     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+     <span aria-hidden="true">&times;</span>
+         </button>
+          </div>
+       {% endif %}
+        {% endfor %}
+       {% endif %}
+    <div class="table-responsive">
+    <table class="table table-hover table-center mb-0 datatable">
+    <thead>
+        {% if patde %}
+    <tr>
+        <th>S.No</th>
+    <th>Patient Name</th>
+    <th>Patient Contact Number</th>
+    <th>Patient Gender</th>
+    <th>Creation Date</th>
+    <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for i in patde %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+    <td>{{i.name}}</td>
+    <td>{{i.mobilenumber}}</td>
+    <td>{{i.gender}}</td>
+    <td>{{i.regdate_at}}</td>
+   
+    <td>
+   
+    <a href="{% url 'viewcheckaddpatient' i.id %}" class="btn btn-primary">
+       View Details
+        </a>
+  
+    
+    </td>
+    </tr> {% endfor %}
+    {% else %}
+    <p>No Data Available</p>
+   
+    {% endif %}
+    </tbody>
+    </table>
+    
+
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    {% for i in view_appointment %}
+    <tr>
+        <td>{{ i.appointment_date }}</td>
+        <td>{{ i.doctor_id.admin.first_name }}</td>
+        <td>{{ i.status }}</td>
+    </tr>
+{% empty %}
+    <tr>
+        <td colspan="3">No Record Found</td>
+    </tr>
+{% endfor %}
+
+<div class="card card-table">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-center mb-0 datatable">
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Doctor Name</th>
+                        <th>Appointment Date</th>
+                        <th>Status</th>
+                        <th class="text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in view_appointment %}
+                    <tr>
+                        <td>APT-00{{ i.id }}</td>
+                        <td>
+                            <h2 class="table-avatar">
+                                <a>Dr. {{ i.doctor_id.admin.first_name }} {{ i.doctor_id.admin.last_name }}</a>
+                            </h2>
+                        </td>
+                        <td>{{ i.appointment_date }}</td>
+                        <td>
+                            {% if i.status == 0 %}
+                                <span class="badge badge-warning">Pending</span>
+                            {% elif i.status == 1 %}
+                                <span class="badge badge-success">Confirmed</span>
+                            {% else %}
+                                <span class="badge badge-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-right">
+                            <div class="table-action">
+                                <a href="#" class="btn btn-sm bg-info-light">
+                                    <i class="far fa-eye"></i> View
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">Haji sudhi koi appointment book nathi thai.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+   {% load static %}
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>HMS - Login</title>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome/css/all.min.css'%}">
+      <style>
+         * {
+             margin: 0;
+             padding: 0;
+             box-sizing: border-box;
+             font-family: 'Inter', sans-serif;
+         }
+
+         body {
+             min-height: 100vh;
+             display: flex;
+             background-color: #f4f7f6; /* Soft clinical gray-white */
+             overflow: hidden;
+         }
+
+         /* Split screen layout */
+         .login-left {
+             flex: 1;
+             display: none;
+             background: linear-gradient(135deg, #0d6efd, #0dcaf0); /* Hospital blue/cyan */
+             position: relative;
+             align-items: center;
+             justify-content: center;
+             color: white;
+             text-align: center;
+             padding: 40px;
+         }
+         
+         @media (min-width: 992px) {
+             .login-left {
+                 display: flex;
+                 flex-direction: column;
+             }
+         }
+
+         .login-left h1 {
+             font-size: 3rem;
+             font-weight: 700;
+             margin-bottom: 20px;
+             animation: fadeIn 1.5s ease-out;
+         }
+
+         .login-left p {
+             font-size: 1.2rem;
+             opacity: 0.9;
+             animation: fadeIn 2.5s ease-out;
+         }
+
+         .login-right {
+             flex: 1;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             padding: 20px;
+         }
+
+         .login-container {
+             width: 100%;
+             max-width: 420px;
+             background: #ffffff;
+             padding: 50px 40px;
+             border-radius: 16px;
+             box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+             animation: slideUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+         }
+
+         @keyframes slideUp {
+             0% { opacity: 0; transform: translateY(30px); }
+             100% { opacity: 1; transform: translateY(0); }
+         }
+
+         @keyframes fadeIn {
+             0% { opacity: 0; }
+             100% { opacity: 1; }
+         }
+
+         .login-header {
+             margin-bottom: 35px;
+             text-align: left;
+         }
+
+         .login-header h2 {
+             color: #1a202c;
+             font-size: 2rem;
+             font-weight: 700;
+             margin-bottom: 8px;
+         }
+
+         .login-header p {
+             color: #64748b;
+             font-size: 0.95rem;
+         }
+
+         .form-group {
+             margin-bottom: 20px;
+             text-align: left;
+         }
+
+         .form-group label {
+             display: block;
+             margin-bottom: 8px;
+             color: #475569;
+             font-weight: 500;
+             font-size: 0.9rem;
+         }
+
+         .input-group {
+             position: relative;
+             display: flex;
+             align-items: center;
+         }
+
+         .input-group i {
+             position: absolute;
+             left: 16px;
+             color: #94a3b8;
+             font-size: 1.1rem;
+             transition: color 0.3s;
+         }
+
+         .input-group input {
+             width: 100%;
+             padding: 14px 14px 14px 45px;
+             background: #f8fafc;
+             border: 1px solid #e2e8f0;
+             border-radius: 10px;
+             color: #334155;
+             font-size: 1rem;
+             outline: none;
+             transition: all 0.3s ease;
+         }
+
+         .input-group input:focus {
+             background: #ffffff;
+             border-color: #0d6efd;
+             box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+         }
+
+         .input-group input:focus + i {
+             color: #0d6efd;
+         }
+
+         .btn-login {
+             width: 100%;
+             padding: 14px;
+             margin-top: 10px;
+             background: #0d6efd;
+             border: none;
+             border-radius: 10px;
+             color: #fff;
+             font-size: 1.05rem;
+             font-weight: 600;
+             cursor: pointer;
+             transition: all 0.3s ease;
+             box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+         }
+
+         .btn-login:hover {
+             background: #0b5ed7;
+             transform: translateY(-2px);
+             box-shadow: 0 6px 16px rgba(13, 110, 253, 0.3);
+         }
+
+         .btn-login:active {
+             transform: translateY(0);
+         }
+
+         .btn-home {
+             display: block;
+             text-align: center;
+             margin-top: 25px;
+             color: #64748b;
+             text-decoration: none;
+             font-size: 0.95rem;
+             font-weight: 500;
+             transition: color 0.2s;
+         }
+
+         .btn-home:hover {
+             color: #0d6efd;
+         }
+
+         /* Clean Alerts */
+         .alert {
+             padding: 14px 16px;
+             border-radius: 8px;
+             margin-bottom: 25px;
+             font-size: 0.9rem;
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             animation: fadeIn 0.4s ease-out;
+             border-left: 4px solid;
+         }
+
+         .alert-warning {
+             background: #fffbeb;
+             border-color: #f59e0b;
+             color: #b45309;
+         }
+         
+         .alert-success {
+             background: #f0fdf4;
+             border-color: #22c55e;
+             color: #15803d;
+         }
+
+         .close {
+             background: none;
+             border: none;
+             color: inherit;
+             font-size: 1.2rem;
+             cursor: pointer;
+             opacity: 0.6;
+             transition: opacity 0.2s;
+         }
+         
+         .close:hover {
+             opacity: 1;
+         }
+      </style>
+   </head>
+   <body>
+      
+      <!-- Left decorative side -->
+      <div class="login-left">
+          <h1>HMS Portal</h1>
+          <p>Streamlined healthcare management at your fingertips.</p>
+      </div>
+
+      <!-- Right login form side -->
+      <div class="login-right">
+          <div class="login-container">
+              <div class="login-header">
+                  <h2>Sign In</h2>
+                  <p>Welcome back! Please enter your details.</p>
+              </div>
+
+              {% if messages %}
+                  {% for message in messages %}
+                      {% if message.tags == 'error' %}
+                      <div class="alert alert-warning">
+                          <span><i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> {{message}}</span>
+                          <button type="button" class="close" onclick="this.parentElement.style.display='none';">&times;</button>
+                      </div>
+                      {% endif %}
+                      {% if message.tags == 'success' %}
+                      <div class="alert alert-success">
+                          <span><i class="fas fa-check-circle" style="margin-right: 8px;"></i> {{message}}</span>
+                          <button type="button" class="close" onclick="this.parentElement.style.display='none';">&times;</button>
+                      </div>
+                      {% endif %}
+                  {% endfor %}
+              {% endif %}
+
+              <form action="{% url 'doLogin' %}" method="POST">
+                  {% csrf_token %}
+                  
+                  <div class="form-group">
+                      <label>Email Address</label>
+                      <div class="input-group">
+                          <input type="email" placeholder="Enter your email" name="email" required>
+                          <i class="fas fa-envelope"></i>
+                      </div>
+                  </div>
+                  
+                  <div class="form-group">
+                      <label>Password</label>
+                      <div class="input-group">
+                          <input type="password" placeholder="Enter your password" name="password" required>
+                          <i class="fas fa-lock"></i>
+                      </div>
+                  </div>
+                  
+                  <button class="btn-login" type="submit">Sign in</button>
+              </form>
+              
+              <a href="{% url 'index' %}" class="btn-home">← Back to website</a>
+          </div>
+      </div>
+
+   </body>
+</html>

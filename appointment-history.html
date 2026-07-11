@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="content container-fluid">
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h3 class="page-title text-primary">Appointments</h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'userhome' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">View Appointment History</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show shadow-sm" role="alert" style="border-radius: 10px;">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-lg border-0" style="border-radius: 20px; animation: fadeIn 0.8s ease-in-out;">
+        <div class="card-body p-4">
+            <h4 class="mb-4 font-weight-bold">My Appointments</h4>
+            
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Appt No.</th>
+                            <th>Doctor Name</th>
+                            <th>Date & Time</th>
+                            <th>Creation Date</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in userapptdetails %}
+                        <tr>
+                            <td><span class="badge bg-light text-dark p-2" style="font-size: 0.9rem;">#{{ i.appointment_number }}</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="ms-2">
+                                        <p class="mb-0 font-weight-bold">Dr. {{ i.doctor_id.admin.first_name }} {{ i.doctor_id.admin.last_name }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <small class="text-muted d-block"><i class="far fa-calendar-alt"></i> {{ i.date_of_appointment }}</small>
+                                <small class="text-muted d-block"><i class="far fa-clock"></i> {{ i.time_of_appointment }}</small>
+                            </td>
+                            <td>{{ i.created_at|date:"D, d M Y" }}</td>
+                            <td class="text-center">
+                                {% if i.status == 'Pending' or i.status == '0' %}
+                                    <span class="badge rounded-pill bg-warning text-dark">Pending</span>
+                                {% elif i.status == 'Approved' %}
+                                    <span class="badge rounded-pill bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge rounded-pill bg-danger">Cancelled</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if i.status == 'Pending' or i.status == '0' %}
+                                    <form action="{% url 'cancel_appointment' i.id %}" method="POST" onsubmit="return confirm('Are you sure you want to cancel this appointment?')">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger shadow-sm" style="border-radius: 8px;">Cancel</button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-muted small">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center p-5">
+                                <img src="https://cdn-icons-png.flaticon.com/512/1437/1437185.png" width="80" class="mb-3 opacity-50">
+                                <p class="text-muted">No appointments found in your history.</p>
+                                <a href="{% url 'book_appointment' %}" class="btn btn-primary btn-sm rounded-pill">Book Now</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if userapptdetails.has_other_pages %}
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if userapptdetails.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ userapptdetails.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+
+                    <li class="page-item active"><span class="page-link">Page {{ userapptdetails.number }} of {{ userapptdetails.paginator.num_pages }}</span></li>
+
+                    {% if userapptdetails.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ userapptdetails.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #f8f9fa; }
+    .breadcrumb-item a { text-decoration: none; color: #6c757d; }
+    .table thead th { border-top: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+{% endblock %}

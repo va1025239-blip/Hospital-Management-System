@@ -1,0 +1,49 @@
+{% extends 'doc/dochome.html' %}
+{% block content %}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">Cancelled Appointments</h6>
+        </div>
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0">
+                <thead>
+                    <tr class="text-dark">
+                        <th>#</th>
+                        <th>Appointment Number</th>
+                        <th>Patient Name</th>
+                        <th>Mobile Number</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in patient %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.appointment_number }}</td>
+                        <td>{{ i.name }}</td>
+                        <td>{{ i.pat_id.mobilenumber }}</td>
+                        <td>{{ i.pat_id.email }}</td>
+                        <td><span class="badge bg-danger">Cancelled</span></td>
+                        
+                        <!-- ✅ FIXED LINE -->
+                         <td>
+                            <a class="btn btn-sm btn-primary" href="{% url 'doctor_patient_appointment_details' i.id %}">
+                              View
+                            </a>
+                        </td>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">No cancelled appointments found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

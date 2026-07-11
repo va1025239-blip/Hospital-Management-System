@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+   /* Modern Admin Dashboard Animations and Styling */
+   .admin-dashboard-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.02);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 25px;
+      display: block;
+      color: inherit;
+      text-decoration: none !important;
+   }
+
+   .admin-dashboard-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      color: inherit;
+   }
+
+   .admin-card-bg-shape {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+      z-index: 1;
+   }
+
+   .admin-db-icon {
+      width: 65px;
+      height: 65px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s ease;
+   }
+   
+   .admin-dashboard-card:hover .admin-db-icon {
+      transform: scale(1.1) rotate(5deg);
+   }
+
+   .admin-db-info {
+      position: relative;
+      z-index: 2;
+   }
+
+   .admin-db-info h3 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #1e293b;
+   }
+
+   .admin-db-info h6 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #64748b;
+      margin: 0;
+   }
+
+   /* Unique Card Theme Colors */
+   .card-doctor { border-top: 4px solid #3b82f6; }
+   .card-doctor .admin-db-icon { background: #eff6ff; color: #3b82f6; }
+
+   .card-spec { border-top: 4px solid #8b5cf6; }
+   .card-spec .admin-db-icon { background: #ede9fe; color: #8b5cf6; }
+
+   .card-users { border-top: 4px solid #f59e0b; }
+   .card-users .admin-db-icon { background: #fef3c7; color: #f59e0b; }
+
+   .card-patients { border-top: 4px solid #10b981; }
+   .card-patients .admin-db-icon { background: #d1fae5; color: #10b981; }
+
+   /* Welcome Banner */
+   .admin-welcome {
+       background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+       border-radius: 20px;
+       padding: 35px 40px;
+       color: white;
+       margin-bottom: 40px;
+       box-shadow: 0 15px 35px rgba(30, 60, 114, 0.2);
+       position: relative;
+       overflow: hidden;
+   }
+
+   .admin-welcome::after {
+       content: '\f21b'; /* User Shield Icon */
+       font-family: 'Font Awesome 5 Free';
+       font-weight: 900;
+       position: absolute;
+       right: 40px;
+       top: 50%;
+       transform: translateY(-50%);
+       font-size: 8rem;
+       opacity: 0.05;
+   }
+
+   /* Entrance Animations */
+   .fade-slide-up {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+   }
+
+   @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+   }
+</style>
+
+<div class="content container-fluid">
+    
+    <!-- Welcome Banner -->
+    <div class="row">
+       <div class="col-sm-12">
+          <div class="admin-welcome fade-slide-up">
+              <h1 style="font-weight: 700; font-size: 2.2rem; margin-bottom: 10px;">Welcome, Administrator {{ user.first_name }}! 🛡️</h1>
+              <p style="font-size: 1.1rem; opacity: 0.85; margin: 0;">Here is the overview of the Hospital Management System.</p>
+          </div>
+       </div>
+    </div>
+
+    <!-- Dashboard Cards Grid -->
+    <div class="row">
+       
+       <!-- Total Doctors -->
+       <div class="col-xl-6 col-sm-6 col-12 d-flex">
+          <a href="{% url 'viewdoctorlist' %}" class="admin-dashboard-card card-doctor w-100 fade-slide-up" style="animation-delay: 0.1s;">
+             <div class="admin-card-bg-shape"></div>
+             <div class="admin-db-icon">
+                <i class="fas fa-user-md"></i>
+             </div>
+             <div class="admin-db-info">
+                <h3>{{doctor_count}}</h3>
+                <h6>Total Doctors</h6>
+             </div>
+          </a>
+       </div>
+
+       <!-- Total Specialization -->
+       <div class="col-xl-6 col-sm-6 col-12 d-flex">
+          <a href="{% url 'manage_specilizations' %}" class="admin-dashboard-card card-spec w-100 fade-slide-up" style="animation-delay: 0.2s;">
+             <div class="admin-card-bg-shape"></div>
+             <div class="admin-db-icon">
+                <i class="fas fa-stethoscope"></i>
+             </div>
+             <div class="admin-db-info">
+                <h3>{{specialization_count}}</h3>
+                <h6>Total Specializations</h6>
+             </div>
+          </a>
+       </div>
+
+    </div>
+
+    <div class="row">
+
+       <!-- Total Reg Users -->
+       <div class="col-xl-6 col-sm-6 col-12 d-flex">
+          <a href="{% url 'regusers' %}" class="admin-dashboard-card card-users w-100 fade-slide-up" style="animation-delay: 0.3s;">
+             <div class="admin-card-bg-shape"></div>
+             <div class="admin-db-icon">
+                <i class="fas fa-users"></i>
+             </div>
+             <div class="admin-db-info">
+                <h3>{{reguser_count}}</h3>
+                <h6>Total Reg Users</h6>
+             </div>
+          </a>
+       </div>
+
+       <!-- Total Add Patients -->
+       <div class="col-xl-6 col-sm-6 col-12 d-flex">
+          <a href="{% url 'viewdoctorlist' %}" class="admin-dashboard-card card-patients w-100 fade-slide-up" style="animation-delay: 0.4s;">
+             <div class="admin-card-bg-shape"></div>
+             <div class="admin-db-icon">
+                <i class="fas fa-procedures"></i>
+             </div>
+             <div class="admin-db-info">
+                <h3>{{patient_count}}</h3>
+                <h6>Total Added Patients</h6>
+             </div>
+          </a>
+       </div>
+
+    </div>
+    
+ </div>
+
+{% endblock %}

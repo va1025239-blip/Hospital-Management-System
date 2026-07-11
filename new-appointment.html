@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="content container-fluid">
+    <div class="page-header">
+        <div class="row align-items-center">
+            <div class="col">
+                <h3 class="page-title">New Appointments</h3>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'doctor_home' %}">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item active">New Appointment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Appointment Number</th>
+                                    <th>Patient Name</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in appointment %}
+                                <tr>
+                                    <td>{{ i.appointment_number }}</td>
+
+                                    <td>{{ i.name }}</td>
+
+                                    <td>{{ i.date_of_appointment }}</td>
+                                    <td>{{ i.time_of_appointment }}</td>
+
+                                    <td>
+                                        {% if i.status == '0' or i.status == 'Pending' %}
+                                            <span class="badge badge-info">New/Pending</span>
+                                        {% else %}
+                                            {{ i.status }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <a href="{% url 'doctor_patient_appointment_details' i.id %}" class="btn btn-primary">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center">No Appointment Found</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends 'userbase.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* ટેબલ કાર્ડ માટે સુંદર શેડો અને ટ્રાન્ઝિશન */
+    .custom-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .custom-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ટેબલ હેડિંગ સ્ટાઇલ */
+    .details-header {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border-left: 5px solid #007bff; /* તમારી થીમ મુજબ કલર બદલી શકો */
+    }
+
+    /* ટેબલ રો (Row) હોવર ઇફેક્ટ */
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.05);
+        transition: 0.3s;
+    }
+
+    th {
+        width: 25%;
+        color: #555;
+        font-weight: 600;
+    }
+
+    td {
+        color: #333;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-5 text-center">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">Appointment Details</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center text-uppercase mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Details</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show wow fadeInUp" data-wow-delay="0.1s" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="card custom-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="table-responsive">
+                            {% for i in patientdetails %}
+                            
+                            <div class="details-header d-md-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 text-primary">Appointment No: <span class="text-dark">{{i.appointmentnumber}}</span></h5>
+                                <h6 class="mb-0 mt-2 mt-md-0">Date: <span class="badge bg-primary">{{i.date_of_appointment}}</span></h6>
+                            </div>
+
+                            <table class="table table-bordered table-hover align-middle">
+                                <tbody>
+                                    <tr>
+                                        <th>Patient Name</th>
+                                        <td>{{i.fullname}}</td>
+                                        <th>Contact Number</th>
+                                        <td>{{i.mobilenumber}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Patient Email</th>
+                                        <td>{{i.email}}</td>
+                                        <th>Appointment Time</th>
+                                        <td>{{i.time_of_appointment}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Message</th>
+                                        <td colspan="3">{{i.additional_msg}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Doctor Remark</th>
+                                        <td>{% if i.status == '0' %} <span class="text-muted">Not Updated Yet</span> {% else %} {{ i.remark }} {% endif %}</td>
+                                        <th>Status</th>
+                                        <td>
+                                            {% if i.status == '0' %}
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            {% elif i.status == 'Completed' %}
+                                                <span class="badge bg-success">Completed</span>
+                                            {% else %}
+                                                <span class="badge bg-info">{{ i.status }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Prescribed Medicine</th>
+                                        <td colspan="3">{% if i.status == 'Completed' %} {{ i.prescription }} {% else %} <span class="text-muted">Not Prescribed Yet</span> {% endif %}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Recommended Test</th>
+                                        <td colspan="3">{% if i.status == 'Completed' %} {{ i.recommendedtest }} {% else %} <span class="text-muted">Not Recommended Yet</span> {% endif %}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            {% if not forloop.last %}<hr class="my-5

@@ -1,0 +1,205 @@
+{% extends 'userbase.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .doc-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: none;
+    }
+
+    .doc-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .doc-img-wrapper {
+        height: 280px;
+        width: 100%;
+        overflow: hidden;
+        background: #f8f9fa;
+        position: relative;
+    }
+
+    .doc-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        transition: transform 0.5s ease;
+    }
+
+    .doc-card:hover .doc-img-wrapper img {
+        transform: scale(1.03);
+    }
+
+    .doc-content {
+        padding: 25px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .doc-name {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 6px;
+        line-height: 1.3;
+    }
+
+    .doc-spec {
+        color: #0d6efd;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .doc-details {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .doc-contact-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        color: #475569;
+        font-weight: 500;
+        gap: 10px;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .doc-contact-item:hover {
+        color: #0d6efd;
+    }
+
+    .doc-contact-item i {
+        color: #94a3b8;
+        font-size: 1.1rem;
+    }
+</style>
+
+<section class="page-title bg-1">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="block text-center">
+                    <span class="text-white">Our Specialists</span>
+                    <h1 class="text-capitalize mb-5 text-lg">Specialist Doctors</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section doctors" style="background-color: #f1f5f9; padding: 80px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 text-center">
+                <div class="section-title">
+                    <h2 style="font-weight: 800; color: #0f172a;">Meet Our Experts</h2>
+                    <div class="divider mx-auto my-4"
+                        style="background: #3b82f6; width: 60px; height: 4px; border-radius: 2px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for i in dv %}
+            <div class="col-lg-3 col-md-6 col-sm-6 mb-5">
+                <div class="doc-card">
+                    <div class="doc-img-wrapper">
+                        {% if i.admin.profile_pic %}
+                        <img src="{{i.admin.profile_pic.url}}" alt="Dr. {{i.admin.first_name}}">
+                        {% else %}
+                        <img src="{% static 'assets/img/default-avatar.png' %}" alt="Default Avatar">
+                        {% endif %}
+                    </div>
+                    <div class="doc-content">
+                        <!-- Name -->
+                        <h4 class="doc-name">
+                            {{i.admin.first_name|title}} {{i.admin.last_name|title}}
+                        </h4>
+
+                        <!-- Specialization -->
+                        <div class="doc-spec">
+                            <i class="fas fa-stethoscope"></i>
+                            {% if i.specialization and i.specialization.sname %}
+                                {{ i.specialization.sname }}
+                            {% else %}
+                                General Physician
+                            {% endif %}
+                        </div>
+
+                        <!-- Contact Details -->
+                        <div class="doc-details">
+                            <a href="javascript:void(0);" onclick="copyEmail('{{i.admin.email}}', this)" class="doc-contact-item" title="Click to copy: {{i.admin.email}}">
+                                <i class="fas fa-copy"></i>
+                                <span style="display:inline-block; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{i.admin.email}}</span>
+                            </a>
+                            <a href="tel:+91{{i.mobilenumber}}" class="doc-contact-item" title="+91 {{i.mobilenumber}}">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>+91 {{i.mobilenumber}}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center p-5">
+                <h4 class="text-muted">No doctors currently available.</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+function copyEmail(email, element) {
+    navigator.clipboard.writeText(email).then(function() {
+        var icon = element.querySelector('i');
+        var textSpan = element.querySelector('span');
+        
+        var originalIconClass = icon.className;
+        var originalText = textSpan.innerText;
+        var originalColor = element.style.color;
+
+        icon.className = 'fas fa-check';
+        icon.style.color = '#10b981'; // Success Green
+        textSpan.innerText = 'Copied!';
+        textSpan.style.color = '#10b981';
+
+        setTimeout(function() {
+            icon.className = originalIconClass;
+            icon.style.color = '';
+            textSpan.innerText = originalText;
+            textSpan.style.color = '';
+        }, 2000);
+    }).catch(function(err) {
+        console.error('Failed to copy text: ', err);
+    });
+}
+</script>
+{% endblock %}

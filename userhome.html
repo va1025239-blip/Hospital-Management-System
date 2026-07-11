@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+   .welcome-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      color: white;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+   }
+   
+   .welcome-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+   }
+
+   .welcome-banner h1 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 2;
+   }
+
+   .welcome-banner p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+   }
+
+   .dashboard-action-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid rgba(0,0,0,0.02);
+      display: block;
+      color: #333;
+      text-decoration: none !important;
+   }
+
+   .dashboard-action-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      color: inherit;
+   }
+
+   .icon-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px auto;
+      font-size: 2rem;
+   }
+
+   .icon-book { background: #e0e7ff; color: #4f46e5; }
+   .icon-history { background: #dcfce7; color: #16a34a; }
+   
+   .action-title {
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+   }
+   
+   .action-desc {
+      color: #718096;
+      font-size: 0.95rem;
+      line-height: 1.5;
+   }
+
+   .animate-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(20px);
+   }
+
+   .delay-1 { animation-delay: 0.2s; }
+   .delay-2 { animation-delay: 0.4s; }
+
+   @keyframes fadeUp {
+      to {
+         opacity: 1;
+         transform: translateY(0);
+      }
+   }
+</style>
+
+<div class="content container-fluid" style="padding: 30px;">
+    {% if messages %}
+    <div class="animate-fade-up">
+        {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show shadow-sm" style="border-radius: 12px;" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="top: 0; right: 0;">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Welcome Banner at the top of the dashboard -->
+    <div class="row">
+       <div class="col-12">
+          <div class="welcome-banner animate-fade-up">
+              <h1>Welcome back, {{ user.first_name|default:user.username|title }}! 👋</h1>
+              <p>Your ultimate health companion. How can we assist you today?</p>
+          </div>
+       </div>
+    </div>
+
+    <!-- Quick Action Cards -->
+    <div class="row mt-3">
+       
+       <div class="col-md-6 mb-4">
+          <a href="{% url 'book_appointment' %}" class="dashboard-action-card animate-fade-up delay-1">
+              <div class="icon-box icon-book">
+                  <i class="fas fa-calendar-alt"></i>
+              </div>
+              <h3 class="action-title">Book New Appointment</h3>
+              <p class="action-desc mb-4">Need to see a doctor? Schedule a specialized consultation to get the expert care you deserve.</p>
+              
+              <span class="btn btn-primary" style="border-radius: 30px; padding: 10px 35px; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 15px rgba(0,123,255,0.3);">Book Now</span>
+          </a>
+       </div>
+
+       
+       <div class="col-md-6 mb-4">
+          <a href="{% url 'view_appointment_history' %}" class="dashboard-action-card animate-fade-up delay-2">
+              <div class="icon-box icon-history">
+                  <i class="fas fa-notes-medical"></i>
+              </div>
+              <h3 class="action-title">My Appointments</h3>
+              <p class="action-desc mb-4">Track your upcoming check-ups, view your consultation history, and manage medical visits.</p>
+              
+              <span class="btn btn-success" style="border-radius: 30px; padding: 10px 35px; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 15px rgba(40,167,69,0.3);">View History</span>
+          </a>
+       </div>
+
+    </div>
+
+ </div>
+
+{% endblock %}
